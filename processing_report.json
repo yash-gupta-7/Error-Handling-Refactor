@@ -1,0 +1,19 @@
+{
+    "files_processed": 1,
+    "files_failed": 3,
+    "successful_files": [
+        {
+            "file": "good_data.csv",
+            "results": {
+                "total": 61.0,
+                "count": 3,
+                "average": 20.333333333333332
+            }
+        }
+    ],
+    "error_details": {
+        "bad_format.csv": "\"Missing required column 'value'.\"",
+        "empty.csv": "File is empty or missing headers.",
+        "corrupted.csv": "Invalid value format in row 2: xx"
+    }
+}

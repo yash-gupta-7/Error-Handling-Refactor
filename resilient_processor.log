@@ -1,0 +1,31 @@
+2026-03-12 11:43:44,353 - ERROR - Failed to process bad_format.csv: "Missing required column 'value'."
+2026-03-12 11:43:44,357 - ERROR - Traceback (most recent call last):
+  File "/Users/yash/Error-Handling Refactor/file_processor_resilient.py", line 86, in main
+    aggregates = process_file(file_path)
+  File "/Users/yash/Error-Handling Refactor/file_processor_resilient.py", line 35, in process_file
+    raise KeyError("Missing required column 'value'.")
+KeyError: "Missing required column 'value'."
+
+2026-03-12 11:43:44,357 - ERROR - Failed to process empty.csv: File is empty or missing headers.
+2026-03-12 11:43:44,358 - ERROR - Traceback (most recent call last):
+  File "/Users/yash/Error-Handling Refactor/file_processor_resilient.py", line 86, in main
+    aggregates = process_file(file_path)
+  File "/Users/yash/Error-Handling Refactor/file_processor_resilient.py", line 29, in process_file
+    raise ValueError("File is empty or missing headers.")
+ValueError: File is empty or missing headers.
+
+2026-03-12 11:43:44,358 - ERROR - Failed to process corrupted.csv: Invalid value format in row 2: xx
+2026-03-12 11:43:44,358 - ERROR - Traceback (most recent call last):
+  File "/Users/yash/Error-Handling Refactor/file_processor_resilient.py", line 38, in process_file
+    val = float(row['value'])
+ValueError: could not convert string to float: 'xx'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/yash/Error-Handling Refactor/file_processor_resilient.py", line 86, in main
+    aggregates = process_file(file_path)
+  File "/Users/yash/Error-Handling Refactor/file_processor_resilient.py", line 40, in process_file
+    raise ValueError(f"Invalid value format in row {rows_processed + 1}: {row['value']}")
+ValueError: Invalid value format in row 2: xx
+
